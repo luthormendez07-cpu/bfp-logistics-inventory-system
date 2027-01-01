@@ -1,0 +1,167 @@
+/* Every color of the website, in light and in dark. js/theme.js puts data-theme="dark" on the page
+   when this computer chose Dark mode in Settings. Change or add a color here, in both lists, and use
+   it by its name in the other files. White words on --ember, --danger and --plate-off stay white in both. */
+
+/* Light. A paper (.paper) always uses these, also while the page around it is dark. */
+:root,
+.paper {
+  color-scheme: light;
+
+  /* Words and lines */
+  --ink: #1d1740;
+  --ink-soft: #544e6b;
+  --ink-hint: #6c6580; /* the example inside an empty field */
+  --on-ink: #fff; /* words and signs on a place filled with --ink */
+  --link: #bf3f00;
+  --link-deep: #a83600;
+  --amber: #8f2f00;
+  --error: #a80f16;
+  --ok: #1c5e33;
+  --edge: #a79aa0; /* around fields and buttons */
+  --line: rgba(150, 58, 0, 0.16);
+  --soft-line: #f3dfd0;
+  --dash-line: #e9b48f;
+  --scroll: #c98b66;
+
+  /* Places, from the page at the back to the boxes in front */
+  --page: #ffebda;
+  --sheet-1: #fff6ee; /* the two sheets under the window */
+  --sheet-2: #ffe2ca;
+  --window: #fff;
+  --raised: #fff; /* boxes and lists that open over the window */
+  --field: #fff;
+  --button: #fff;
+  --button-over: #fff3e8;
+  --peach: #fff1e4; /* the menu, and places that stand out a little */
+  --faint: #fff6ee;
+  --row-over: #fff8f2;
+  --row-waits: #fff3e8;
+  --tint: #ffe9d8;
+  --tint-deep: #ffe0c6;
+  --row-new: #ffd9bc; /* the row that was just changed */
+  --selected: #ffcda3;
+  --error-back: #fdecec;
+  --error-field: #fff1f1;
+  --ok-back: #e6f4ea;
+  --track: #f6dfce; /* the empty part of a level */
+  --track-none: #f3c9c9;
+  --track-step: #f8e6d8;
+
+  /* Orange */
+  --orange: #f26010;
+  --ember: #d14300; /* buttons, with white words */
+  --ember-over: #bf3f00;
+  --mark: #d14300; /* signs, numbers and bars without words on them */
+  --danger: #a80f16;
+  --danger-over: #860b10;
+  --plate-off: #544e6b;
+  --chart-out: #d14300;
+  --chart-back: #5b52a3;
+  --band-1: #fff1e4;
+  --band-2: #ffe0c6;
+  --band-3: #ffcda3;
+
+  /* The stripes of the fire truck: behind the page, and small ones on slips and buttons */
+  --truck-1: #ffcda3;
+  --truck-2: #ff9a56;
+  --truck-3: #d14300;
+  --stripe-1: #ffcda3;
+  --stripe-2: #ff9a56;
+
+  /* Shadows, and the shade over the page behind an open box */
+  --shadow-window: rgba(70, 22, 0, 0.5);
+  --shadow-card: rgba(70, 22, 0, 0.6);
+  --shadow-box: rgba(120, 46, 0, 0.6);
+  --shadow-list: rgba(120, 46, 0, 0.55);
+  --shadow-near: rgba(120, 46, 0, 0.5);
+  --shade: rgba(29, 23, 64, 0.38);
+  --shade-menu: rgba(29, 23, 64, 0.42);
+
+  /* Small drawings that a stylesheet can only have as a picture */
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D1740' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --lens: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23544E6B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='M15.500 15.500L20 20'/%3E%3C/svg%3E");
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D1740' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.500 12.500l3.800 3.800 7.500-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Dark: the station at night. The navy of the badge is the room, and the orange is what is lit.
+   Only on a screen, so a page printed from the browser stays white. */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --ink: #f8efe8;
+    --ink-soft: #bdb3cf;
+    --ink-hint: #a198b8;
+    --on-ink: #1d1740;
+    --link: #ffa269;
+    --link-deep: #ffab78;
+    --amber: #ffb98c;
+    --error: #ff9d96;
+    --ok: #86d9a0;
+    --edge: #7d73a0;
+    --line: rgba(255, 196, 160, 0.17);
+    --soft-line: #372f5c;
+    --dash-line: #77689a;
+    --scroll: #75699c;
+
+    --page: #110d27;
+    --sheet-1: #1a1536;
+    --sheet-2: #15112e;
+    --window: #201a3f;
+    --raised: #272049;
+    --field: #17122f;
+    --button: #2f2856;
+    --button-over: #3b3268;
+    --peach: #2c2550;
+    --faint: #1c1739;
+    --row-over: #282149;
+    --row-waits: #33254a;
+    --tint: #453053;
+    --tint-deep: #3a2b50;
+    --row-new: #6b3f45;
+    --selected: #8a4420;
+    --error-back: #4b1d36;
+    --error-field: #3a1731;
+    --ok-back: #1a3f3a;
+    --track: #40376a;
+    --track-none: #6a2b42;
+    --track-step: #40376a;
+
+    --mark: #ff7f3c;
+    --danger: #b8242b;
+    --danger-over: #9c1a21;
+    --plate-off: #5f567f;
+    --chart-out: #ff7f3c;
+    --chart-back: #9b90e6;
+    --band-1: #2c2550;
+    --band-2: #45304f;
+    --band-3: #6d3a42;
+
+    --truck-1: #4a2a3d;
+    --truck-2: #8a3f27;
+    --truck-3: #b53a00;
+
+    --shadow-window: rgba(3, 1, 14, 0.8);
+    --shadow-card: rgba(3, 1, 14, 0.8);
+    --shadow-box: rgba(3, 1, 14, 0.9);
+    --shadow-list: rgba(3, 1, 14, 0.9);
+    --shadow-near: rgba(3, 1, 14, 0.7);
+    --shade: rgba(6, 3, 20, 0.62);
+    --shade-menu: rgba(6, 3, 20, 0.62);
+
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F8EFE8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --lens: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23BDB3CF' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='M15.500 15.500L20 20'/%3E%3C/svg%3E");
+    --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8EFE8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.500 12.500l3.800 3.800 7.500-8' fill='none' stroke='%231D1740' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+/* Behind everything, also in the moment before the rest of a page is there. */
+html {
+  background: var(--page);
+}
+/* The Facebook and phone signs are cut out of their round plate. */
+.contact svg path {
+  fill: var(--on-ink);
+}

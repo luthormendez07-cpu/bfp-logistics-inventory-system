@@ -1,0 +1,48 @@
+/* The warning before an automatic logout. The box itself is the one in logout.css.
+   Its top edge is the striped tape of a fire truck, which gets shorter as the time runs out. */
+.idle {
+  padding-top: 40px;
+  overflow: hidden;
+}
+.idle .tape {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  background: var(--tint);
+}
+.idle .tape i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(115deg, var(--ember) 0 16px, var(--ink) 16px 32px);
+  transition: clip-path 1s linear;
+}
+.idle h2 {
+  margin: 0 0 8px;
+}
+.idle .left {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font:
+    700 4.75rem/1 'Barlow Condensed',
+    'Arial Narrow',
+    Urbanist,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.idle #idle-unsaved {
+  margin-top: 6px;
+  text-wrap: balance;
+  font-weight: 700;
+  color: var(--error);
+}
+.idle .choices {
+  grid-template-columns: 2fr 3fr;
+}
+/* Only for screen readers. */
+.idle .spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

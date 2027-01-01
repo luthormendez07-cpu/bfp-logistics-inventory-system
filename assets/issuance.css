@@ -1,0 +1,441 @@
+/* The Issuance page. The list itself looks like the one in Supplies (inventory.css). */
+
+/* How many are left, on the same line as the word Quantity. */
+.with-hint {
+  position: relative;
+}
+.hint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: calc(100% - 72px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+.hint.none {
+  color: var(--error);
+}
+/* What the chosen request asked for, on the same line as the words Approved request. */
+#issue-request-hint,
+#return-issue-hint {
+  max-width: calc(100% - 135px);
+}
+#issue-request,
+#return-issue {
+  text-overflow: ellipsis;
+}
+@media (max-width: 560px) {
+  :is(#issue-request-hint, #return-issue-hint):not(:empty) {
+    position: static;
+    max-width: none;
+    margin-top: 4px;
+  }
+}
+/* The due date, and whether the item is back. */
+.items .due {
+  white-space: nowrap;
+}
+.items .late {
+  font-weight: 700;
+  color: var(--error);
+}
+.items .issued b {
+  color: var(--amber);
+}
+.items .returned b {
+  color: var(--ok);
+}
+
+/* Issuance has the most columns, so they sit closer. */
+@container (min-width:840px) and (max-width:1240px) {
+  #issues-table {
+    font-size: 0.875rem;
+  }
+  #issues-table :is(th, td) {
+    padding-inline: 4px;
+  }
+  #issues-table .title b {
+    font-size: 0.9375rem;
+  }
+  #issues-table .serial span {
+    max-width: 92px;
+  }
+  /* The export, the pencil and the trash can. */
+  #issues-table .do {
+    padding-inline: 0;
+  }
+  #issues-table .act:has(.icon) {
+    gap: 0;
+  }
+  #issues-table .act .icon {
+    width: 26px;
+  }
+}
+
+/* More time for the borrower, under the return date. */
+.items td:not(.do, .state) .act {
+  margin: 2px 0 0;
+}
+.items td:not(.do, .state) .act button {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.875rem;
+}
+.extend .fields {
+  margin-top: 14px;
+}
+@media (pointer: coarse), (max-width: 860px) {
+  .items td:not(.do, .state) .act button {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* The issue and return forms have three short fields on one line. */
+#issue-box:not(.done),
+#return-box:not(.done) {
+  width: min(860px, 100vw - 32px);
+}
+#issue-box .fields,
+#return-box .fields {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+:is(#issue-box, #return-box) .fields > .half {
+  grid-column: span 3;
+}
+:is(#issue-box, #return-box) .fields > .third {
+  grid-column: span 2;
+}
+@media (max-width: 560px) {
+  :is(#issue-box, #return-box) .fields > :is(.half, .third) {
+    grid-column: 1/-1;
+  }
+}
+/* A request that was made in Issuance. */
+.items small.way {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* In person or online: the first question of the form, on one line. */
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+.ways legend {
+  float: left;
+  margin-right: 10px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.fields .ways label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 14px 0 10px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ways label:hover {
+  background: var(--tint);
+}
+.ways label:has(:checked) {
+  background: var(--peach);
+  color: var(--amber);
+  font-weight: 800;
+}
+.ways input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ember);
+}
+.ways input:focus-visible {
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+@media (pointer: coarse), (max-width: 560px) {
+  .ways legend {
+    float: none;
+    width: 100%;
+    margin: 0 0 2px;
+  }
+  .fields .ways label {
+    height: 44px;
+  }
+}
+
+/* Filled in from the item, so it is not a place to type. */
+.sheet .filled:not(#_) {
+  background: var(--peach);
+  border-color: transparent;
+  cursor: default;
+}
+
+/* Items under a field: name and serial number, and how many are left. */
+.choose.two {
+  --row: 54px;
+}
+.choose.two li {
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9375rem;
+}
+.choose.two .what {
+  min-width: 0;
+}
+.choose.two .what > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.choose.two .what b {
+  font-weight: 800;
+}
+.choose.two .what span {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.choose.two .many {
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+.choose.two .many.none {
+  color: var(--error);
+}
+
+/* The Requested page: a form in two steps that share one place, so the box keeps its size. */
+.steps {
+  display: grid;
+}
+.steps > * {
+  grid-area: 1/1;
+  align-content: start;
+}
+.steps > [hidden] {
+  display: grid;
+  visibility: hidden;
+}
+.sheet .choices .back:not([hidden]) {
+  margin: 0 auto 0 0;
+  min-width: 100px;
+  border: 0;
+  background: none;
+  color: var(--link-deep);
+}
+.sheet .choices .back:hover {
+  background: var(--tint);
+}
+
+/* The form of the Users has one step, with three short fields on one line. */
+#request-box .fields:has(> .third) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+#request-box .fields:has(> .third) > .half {
+  grid-column: span 3;
+}
+#request-box .fields > .third {
+  grid-column: span 2;
+}
+@media (max-width: 560px) {
+  #request-box .fields:has(> .third) > :is(.half, .third) {
+    grid-column: 1/-1;
+  }
+}
+
+/* Its list. Each waiting request has its two answers where the status will be. */
+.items .day {
+  white-space: nowrap;
+}
+.items .mail {
+  min-width: 124px;
+  max-width: 160px;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+#requests .remarks {
+  max-width: 150px;
+  font-size: 0.875rem;
+}
+.items .state b {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.items .state small {
+  font-size: 0.8125rem;
+}
+.items .approved b {
+  color: var(--ok);
+}
+.items .declined b {
+  color: var(--ink-soft);
+}
+#requests .state .act {
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+#requests .state .act button {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.875rem;
+}
+#requests .do .icon:nth-child(2):last-child {
+  margin-left: 38px;
+} /* Without the pencil its place stays empty, so the trash cans stay in one line. */
+/* It has the most columns, so they sit closer when the list is not wide. */
+@container (min-width:840px) and (max-width:1060px) {
+  #requests-table {
+    font-size: 0.875rem;
+  }
+  #requests-table :is(th, td) {
+    padding-inline: 4px;
+  }
+  #requests-table .title b {
+    font-size: 0.9375rem;
+  }
+  #requests-table .do {
+    padding-inline: 0;
+  }
+  #requests-table .act:has(.icon) {
+    gap: 0;
+  }
+  #requests-table .act .icon {
+    width: 26px;
+  }
+  #requests .do .icon:nth-child(2):last-child {
+    margin-left: 26px;
+  }
+}
+@media (pointer: coarse), (max-width: 860px) {
+  #requests .state .act button {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 0.9375rem;
+  }
+}
+@container (max-width:839px) {
+  .items .mail {
+    grid-column: 1/-1;
+    max-width: none;
+    font-size: inherit;
+  }
+  #requests .remarks {
+    max-width: none;
+    font-size: inherit;
+  }
+  .items td:not(.do, .state) .act {
+    margin-left: -12px;
+  }
+  #requests .state:has(button) {
+    grid-column: 1/-1;
+  }
+  #requests .state .act {
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  #requests .do .icon:nth-child(2):last-child {
+    margin: 0;
+  }
+}
+
+/* On a laptop there is little height, so everything in a box sits closer. No form or slip needs to scroll. */
+@media (max-height: 700px) and (min-width: 561px) {
+  .sheet {
+    padding-block: clamp(14px, 3vh, 20px);
+  }
+  .sheet:not(.small) {
+    width: min(720px, 100vw - 32px);
+  }
+  .sheet h2 {
+    font-size: 1.75rem;
+  }
+  .sheet h2 + p {
+    margin-top: 3px;
+  }
+  .fields {
+    row-gap: 1px;
+    margin-top: clamp(4px, 1.2vh, 8px);
+  }
+  .fields label {
+    margin-bottom: 2px;
+  }
+  .sheet :is(input:not([type='radio']), select) {
+    height: clamp(36px, 7vh, 46px);
+  }
+  .err {
+    margin-top: 1px;
+  }
+  .foot {
+    min-height: 36px;
+    margin: 2px 0;
+  }
+  .note {
+    padding-block: 7px;
+  }
+  .sheet .choices button,
+  .slipped .go {
+    height: 44px;
+  }
+  .slip {
+    margin: 10px 0;
+  }
+  .slip .slip-id {
+    padding: 9px 18px 8px;
+    font-size: 1.75rem;
+  }
+  .slip dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 5px;
+    padding-block: 8px 10px;
+  }
+  .slip .mid {
+    grid-column: span 2;
+  }
+  .slip dd {
+    line-height: 1.25;
+  }
+}
+/* On a very low window, such as a small laptop with the browser's bookmarks bar, a little closer still. */
+@media (max-height: 575px) and (min-width: 561px) {
+  .sheet {
+    max-height: calc(100dvh - 12px);
+    padding-block: 10px;
+  }
+  .foot {
+    min-height: 32px;
+    margin: 0;
+  }
+  .err {
+    line-height: 1.15;
+  }
+}

@@ -1,0 +1,247 @@
+/* Settings > Profile: a name plate beside the form, and the box that changes the email. */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.62fr) minmax(0, 2fr);
+  align-content: start;
+  align-items: start;
+  gap: clamp(20px, 2.6vw, 44px);
+  padding-top: 2px;
+  padding-bottom: 8px;
+}
+
+/* Drawn like the plate on a truck's door: the name in the sign lettering, over the slanted stripes. */
+.plate {
+  overflow: clip;
+  padding: clamp(16px, 3vh, 26px) 20px calc(clamp(16px, 3vh, 26px) + 26px);
+  border-radius: 10px;
+  background: linear-gradient(
+      112deg,
+      transparent 42%,
+      var(--stripe-1) 0 47%,
+      transparent 0 51%,
+      var(--stripe-2) 0 62%,
+      transparent 0 66%,
+      var(--ember) 0
+    )
+    0 100%/100% 18px no-repeat var(--peach);
+}
+.plate h2 {
+  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  line-height: 1;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.plate > p {
+  margin-top: 8px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.plate dl {
+  display: grid;
+  gap: clamp(6px, 1.4vh, 12px);
+  margin: clamp(14px, 3.4vh, 30px) 0 0;
+}
+.plate dt {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.plate dd {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mine {
+  max-width: 860px;
+}
+.mine .fields {
+  margin-top: 0;
+}
+.mine .fields {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.mine .fields > .third {
+  grid-column: span 2;
+}
+.mine .fields > .half {
+  grid-column: span 3;
+}
+.mine :is(input, select) {
+  display: block;
+  width: 100%;
+  height: clamp(38px, 7vh, 46px);
+  padding: 0 14px;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background-color: var(--field);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.mine [aria-invalid='true'] {
+  border: 2px solid var(--error);
+  background-color: var(--error-field);
+}
+.mine .save {
+  margin-top: 0;
+}
+.mine .message {
+  height: auto;
+  padding: 0;
+}
+.sign-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1.8vh, 16px) 16px;
+  margin-top: clamp(12px, 2.6vh, 24px);
+  padding-top: clamp(10px, 2.4vh, 22px);
+  border-top: 1.5px solid var(--soft-line);
+}
+.sign-in h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sign-in p {
+  line-height: 1.3;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+#my-email {
+  font-weight: 700;
+  color: var(--ink);
+}
+.sign-in .quiet {
+  margin: 0;
+  min-width: 166px;
+}
+
+@media (max-width: 860px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plate dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mine :is(input, select) {
+    height: 46px;
+  }
+}
+@media (max-width: 560px) {
+  .mine .fields > :is(.third, .half) {
+    grid-column: 1/-1;
+  }
+  .mine .save .go {
+    width: 100%;
+  }
+  .sign-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sign-in .quiet {
+    width: 100%;
+  }
+  .sign-in .quiet:not(:last-child) {
+    margin-bottom: 8px;
+  }
+}
+
+/* The box. Its two steps share one place, so it keeps its size. */
+.email-steps {
+  display: grid;
+}
+.email-steps > * {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.email-steps > [hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+.email-box .help b {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.email-box .again {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--link-deep);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.email-box .again:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.email-box .problem.good {
+  color: var(--ok);
+}
+.email-box .changed p {
+  overflow-wrap: anywhere;
+}
+
+/* The emailed code, one digit in each box, the same as on the registration page. */
+.email-box .code {
+  position: relative;
+}
+.email-box .code input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 1rem;
+  cursor: text;
+}
+.email-box .code span {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.email-box .code i {
+  display: grid;
+  place-items: center;
+  height: 50px;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--field);
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+.email-box .code:hover i {
+  border-color: var(--ink-soft);
+}
+.email-box .code input:focus + span .active {
+  outline: 3px solid var(--orange);
+  border-color: var(--ink);
+}
+.email-box .code input[aria-invalid='true'] + span :is(i, .active) {
+  border: 2px solid var(--error);
+  color: var(--error);
+  background: var(--error-back);
+}
+.email-box .code .active:empty::before {
+  content: '';
+  width: 2px;
+  height: 1.1em;
+  background: var(--ink);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

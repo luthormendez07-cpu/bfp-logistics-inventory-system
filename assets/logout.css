@@ -1,0 +1,193 @@
+/* The logout question and its loading step, the same on every dashboard.
+   The sign-in page shows the same loading step after a correct sign-in. */
+.logout {
+  width: min(380px, 100vw - 32px);
+  padding: 30px 28px 26px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--ink);
+  text-align: center;
+  font:
+    500 1rem/1.45 Urbanist,
+    'Century Gothic',
+    CenturyGothic,
+    sans-serif;
+  box-shadow: 0 34px 70px -24px var(--shadow-box);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+.logout[open] {
+  display: grid;
+  opacity: 1;
+  transform: none;
+}
+.logout::backdrop {
+  background: var(--shade);
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+.logout[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .logout[open] {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .logout[open]::backdrop {
+    opacity: 0;
+  }
+}
+.logout h2 {
+  margin: 12px 0 4px;
+  font:
+    700 2rem/1 'Barlow Condensed',
+    'Arial Narrow',
+    Urbanist,
+    sans-serif;
+}
+.logout p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.logout .ask img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+.logout button {
+  height: 50px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ember);
+  color: #fff;
+  font:
+    800 1.0625rem Urbanist,
+    'Century Gothic',
+    CenturyGothic,
+    sans-serif;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.logout .yes:hover {
+  background: var(--ember-over);
+}
+.logout .no {
+  border: 1.5px solid var(--edge);
+  background: var(--button);
+  color: var(--ink);
+}
+.logout .no:hover {
+  background: var(--button-over);
+}
+.logout button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The question and the loading step share one place, so the box keeps its size. */
+.ask,
+.busy {
+  grid-area: 1/1;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s 0.3s;
+}
+.busy {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  opacity: 0;
+  visibility: hidden;
+}
+.loading .ask {
+  opacity: 0;
+  visibility: hidden;
+}
+.loading .busy {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s 0.2s ease;
+}
+.logout .busy p {
+  min-height: 1.45em;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+/* The Logistics emblem slowly grows and settles while the person waits. */
+.mark {
+  display: block;
+  width: 108px;
+  height: 108px;
+  animation: mark-breathe 1.3s ease-in-out infinite alternate;
+}
+@keyframes mark-breathe {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes mark-fade {
+  from {
+    opacity: 0.65;
+  }
+}
+
+/* The dashboard fades out behind the loading step, so the login page can fade in on a clear page. */
+.dash,
+.frame {
+  transition: opacity 1s ease;
+}
+.leaving .dash {
+  opacity: 0;
+  animation: none;
+}
+.leaving .frame {
+  opacity: 0;
+  view-transition-name: none;
+}
+
+/* The sign-in page: the same box size as logging out, and the page fades out behind it. */
+.alone {
+  min-height: 257px;
+  outline: 0;
+}
+.stage {
+  transition: opacity 1s ease;
+}
+.leaving .stage {
+  opacity: 0;
+}
+.leaving :is(.stage, .stage *) {
+  view-transition-name: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logout,
+  .logout *,
+  .logout::backdrop {
+    transition: none !important;
+  }
+  .mark {
+    animation: mark-fade 1.3s ease-in-out infinite alternate !important;
+  }
+}

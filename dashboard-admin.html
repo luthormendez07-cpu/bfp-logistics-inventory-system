@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Only this website's own scripts may run. The sha256 value and the ws: addresses let Live Server refresh the page in VS Code. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.supabase.co ws://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Admin dashboard | BFP Logistics Inventory System</title>
+<!-- Here, not in the stylesheet, so it is ready before the page first shows. -->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="assets/img/seal.svg">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="assets/colors.css">
+<link rel="stylesheet" href="assets/dashboard.css">
+<link rel="stylesheet" href="assets/logout.css">
+<link rel="stylesheet" href="assets/idle.css">
+<link rel="stylesheet" href="assets/change-password.css">
+<link rel="stylesheet" href="assets/settings.css">
+<link rel="stylesheet" href="assets/profile.css">
+<link rel="stylesheet" href="assets/inventory.css">
+<link rel="stylesheet" href="assets/issuance.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/papers.css">
+<script src="js/vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/layout.js" defer></script>
+<script src="js/logout.js" defer></script>
+<script src="js/idle.js" defer></script>
+<script src="js/change-password.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/tabs.js" defer></script>
+<script src="js/profile.js" defer></script>
+<script src="js/records.js" defer></script>
+<script src="js/papers.js" defer></script>
+<script src="js/pdf.js" defer></script>
+<script src="js/export-all.js" defer></script>
+<script src="js/inventory.js" defer></script>
+<script src="js/issuance.js" defer></script>
+<script src="js/damaged.js" defer></script>
+<script src="js/returns.js" defer></script>
+<script src="js/request-form.js" defer></script>
+<script src="js/requests.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/reports.js" defer></script>
+</head>
+<body data-access="admin">
+<!-- The window shows at once. What is inside it comes from js/layout.js, and shows after the account is checked. -->
+<div class="frame"></div>
+</body>
+</html>

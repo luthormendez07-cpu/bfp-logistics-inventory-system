@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Only this website's own scripts may run. The sha256 value and the ws: addresses let Live Server refresh the page in VS Code. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.supabase.co ws://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Super admin dashboard | BFP Logistics Inventory System</title>
+<!-- Here, not in the stylesheet, so it is ready before the page first shows. -->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="assets/img/seal.svg">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="assets/colors.css">
+<link rel="stylesheet" href="assets/dashboard.css">
+<link rel="stylesheet" href="assets/logout.css">
+<link rel="stylesheet" href="assets/idle.css">
+<link rel="stylesheet" href="assets/change-password.css">
+<link rel="stylesheet" href="assets/settings.css">
+<link rel="stylesheet" href="assets/profile.css">
+<link rel="stylesheet" href="assets/inventory.css">
+<link rel="stylesheet" href="assets/issuance.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/papers.css">
+<script src="js/vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/layout.js" defer></script>
+<script src="js/logout.js" defer></script>
+<script src="js/idle.js" defer></script>
+<script src="js/change-password.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/tabs.js" defer></script>
+<script src="js/profile.js" defer></script>
+<script src="js/records.js" defer></script>
+<script src="js/papers.js" defer></script>
+<script src="js/pdf.js" defer></script>
+<script src="js/export-all.js" defer></script>
+<script src="js/inventory.js" defer></script>
+<script src="js/issuance.js" defer></script>
+<script src="js/damaged.js" defer></script>
+<script src="js/returns.js" defer></script>
+<script src="js/request-form.js" defer></script>
+<script src="js/requests.js" defer></script>
+<script src="js/excel.js" defer></script>
+<script src="js/settings.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/reports.js" defer></script>
+</head>
+<body data-access="superadmin">
+<!-- The window shows at once. What is inside it comes from js/layout.js, and shows after the account is checked. -->
+<div class="frame"></div>
+
+<!-- Only the Super admin has these tabs. js/layout.js puts them in Settings and Help. -->
+<template data-tabs="settings" data-id="accounts" data-name="Accounts" data-after="profile" data-count>
+  <div class="bar">
+    <input type="search" id="find" placeholder="Search by name, username or email" aria-label="Search accounts" autocomplete="off">
+    <p id="places" class="soft"></p>
+  </div>
+  <p class="message" id="accounts-message" role="status"></p>
+  <div class="scroll" tabindex="0" role="group" aria-label="Accounts">
+    <table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Position</th><th scope="col">Access</th><th scope="col">Last sign-in</th><th scope="col"><span class="unseen">Actions</span></th></tr></thead>
+      <tbody id="accounts"></tbody>
+    </table>
+    <p class="empty" id="accounts-empty">Loading accounts…</p>
+  </div>
+</template>
+<template data-tabs="settings" data-id="activity" data-name="Activity Log" data-after="accounts">
+  <div class="bar">
+    <label for="show">Show</label>
+    <select id="show">
+      <option value="">All activity</option>
+      <option value="signed_in,locked,password_changed">Sign-ins and passwords</option>
+      <option value="registered,account_approved,account_rejected,made_admin,made_user,account_created,account_edited,account_deleted">Accounts and approvals</option>
+      <option value="item_stored,item_edited,item_archived,item_restored">Supplies</option>
+      <option value="item_issued,issue_edited,issue_extended,issue_archived,issue_restored">Issuance</option>
+      <option value="damage_stored,damage_edited,damage_archived,damage_restored">Damaged</option>
+      <option value="return_stored,return_edited,return_archived,return_restored">Returned</option>
+      <option value="request_stored,request_edited,request_approved,request_extended,request_declined,request_archived,request_restored">Requested</option>
+      <option value="reminder_sent,thanks_sent,email_failed">Reminder emails</option>
+      <option value="backup,backup_failed,backup_on,backup_off">Backups</option>
+    </select>
+    <p class="soft push">Nobody can edit or erase this log from the website.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="group" aria-label="Activity log">
+    <div id="activity"></div>
+    <p class="empty" id="activity-empty">Loading the activity log…</p>
+    <button type="button" class="quiet" id="older" hidden>Show older activity</button>
+  </div>
+</template>
+<template data-tabs="settings" data-id="backup" data-name="Backup Data" data-after="activity">
+  <div class="scroll words backups">
+    <section>
+      <div class="switch-line">
+        <h2 id="automatic-name">Automatic backup</h2>
+        <button type="button" class="switch" id="automatic-switch" role="switch" aria-checked="true" aria-labelledby="automatic-name" disabled><span>On</span><span>Off</span></button>
+      </div>
+      <p id="automatic-about">Every night at 10:00 PM, a copy of everything is emailed to the station's Gmail, even when your computer is off. Each email has an Excel file to read, and a file that can put everything back.</p>
+      <p class="last-automatic" id="automatic-backup" role="status"></p>
+    </section>
+    <section>
+      <h2>Download one yourself</h2>
+      <p>One Excel file with every account, the supplies with their deleted items, the issued, damaged, returned and requested items with the deleted ones, and the whole activity log, each on its own sheet.</p>
+      <div class="save"><button type="button" class="go" id="backup">Download backup</button><p class="soft" id="last-backup"></p></div>
+      <p class="message" id="backup-message" role="status"></p>
+    </section>
+    <p class="soft">Passwords are never in a backup, but names, contact numbers and email addresses are. Keep it where only you can open it, and don't forward the emails.</p>
+  </div>
+</template>
+<template data-tabs="help" data-id="people" data-name="Accounts" data-after="menus">
+  <div class="scroll guide" tabindex="0" role="group" aria-label="Accounts">
+    <h2>Managing accounts</h2>
+    <p>All of this is in <a href="#settings">Settings</a>, under Accounts. Only the Super admin can do it.</p>
+    <div class="topics">
+      <div><h3>Approve or reject someone</h3><p>People who are waiting are at the top of the list. Approve lets them sign in and sends them an email. Reject removes their registration, and they can register again later.</p></div>
+      <div><h3>Make someone an Admin</h3><p>Press Make admin beside their name. The Admin dashboard opens the next time they sign in. Make user turns them back.</p></div>
+      <div><h3>Correct someone's details</h3><p>Press Edit to change a name, position or email address. The username always stays the same. People can also do this themselves in their Profile.</p></div>
+      <div><h3>Delete an account</h3><p>They can no longer sign in, and this can't be undone. What they did stays in the activity log.</p></div>
+    </div>
+  </div>
+</template>
+<template data-tabs="help" data-id="records" data-name="Log and Backup" data-after="signin">
+  <div class="scroll guide" tabindex="0" role="group" aria-label="Log and Backup">
+    <h2>Activity log and backup</h2>
+    <p>Both are in <a href="#settings">Settings</a>.</p>
+    <div class="topics">
+      <div><h3>See what happened</h3><p>Activity Log lists sign-ins, password changes, approvals, changes to accounts, and items that were stored, edited, issued, marked as damaged, requested, approved, deleted or restored. Nobody can edit or erase it from the website.</p></div>
+      <div><h3>Find the automatic backups</h3><p>Every night at 10:00 PM, an email named BFP Logistics backup goes to the station's Gmail, with an Excel file to read and a file that can put everything back. Backup Data shows when the last one was sent, and has the switch that turns them on or off.</p></div>
+      <div><h3>Save a copy yourself</h3><p>Backup Data downloads one Excel file with every account, the supplies with their deleted items, the issued, damaged, returned and requested items with the deleted ones, and the whole activity log. Passwords are never in it.</p></div>
+      <div><h3>Keep the files safe</h3><p>They have names, contact numbers and email addresses, so keep them somewhere only you can open.</p></div>
+    </div>
+  </div>
+</template>
+
+<dialog class="sheet" id="person" aria-labelledby="person-title">
+  <form id="person-form" method="post" autocomplete="off" novalidate>
+    <h2 id="person-title">Edit account</h2>
+    <p class="soft" id="person-help"></p>
+    <div class="fields">
+      <div class="half">
+        <label for="first_name">First name</label>
+        <input id="first_name" type="text" autocomplete="off" maxlength="60" required aria-describedby="first_name-e">
+        <p class="err" id="first_name-e"></p>
+      </div>
+      <div class="half">
+        <label for="middle_name">Middle name (optional)</label>
+        <input id="middle_name" type="text" autocomplete="off" maxlength="60" aria-describedby="middle_name-e">
+        <p class="err" id="middle_name-e"></p>
+      </div>
+      <div class="half">
+        <label for="surname">Surname</label>
+        <input id="surname" type="text" autocomplete="off" maxlength="60" required aria-describedby="surname-e">
+        <p class="err" id="surname-e"></p>
+      </div>
+      <div class="half">
+        <label for="position">Position / role at the station</label>
+        <select id="position" required aria-describedby="position-e">
+            <option value="">Choose your position</option>
+        </select>
+        <p class="err" id="position-e"></p>
+      </div>
+      <div>
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="off" maxlength="190" required aria-describedby="email-e">
+        <p class="err" id="email-e"></p>
+      </div>
+    </div>
+    <div class="foot"><p id="note" class="note" role="alert" hidden></p></div>
+    <div class="choices"><button type="button" class="no">Cancel</button><button class="go" id="save">Save changes</button></div>
+  </form>
+</dialog>
+
+<!-- Delete, reject, make admin and make user all ask first, in this box. -->
+<dialog class="sheet small" id="remove" aria-labelledby="remove-title">
+  <h2 id="remove-title"></h2>
+  <p id="remove-who"></p>
+  <p class="soft" id="remove-help"></p>
+  <div class="foot"><p id="remove-note" class="note bad" role="alert" hidden></p></div>
+  <div class="choices"><button type="button" class="no" autofocus>Cancel</button><button type="button" class="go" id="remove-yes"></button></div>
+</dialog>
+</body>
+</html>

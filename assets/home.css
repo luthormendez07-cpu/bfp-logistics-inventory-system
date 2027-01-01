@@ -1,0 +1,548 @@
+/* The Dashboard page. All of it fits the window on a laptop: each list shows the rows it has room for,
+   and "See all" opens the page with the rest. */
+.home > .empty {
+  grid-column: 1/-1;
+}
+.home {
+  min-height: 0;
+  padding-bottom: clamp(12px, 2.6vh, 28px);
+  display: grid;
+  grid-template: auto minmax(0, 1.05fr) minmax(0, 1fr) / repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 2.6vh, 28px) clamp(20px, 2.4vw, 40px);
+}
+.home > * {
+  grid-column: span 6;
+  min-width: 0;
+}
+.home .band {
+  grid-column: 1/-1;
+}
+.home .due-soon {
+  grid-column: span 8;
+}
+.home .low {
+  grid-column: span 4;
+}
+.home.three > :is(.months, .top, .recent) {
+  grid-column: span 4;
+}
+.home:not(.three) .months {
+  grid-column: span 7;
+}
+.home:not(.three) .top {
+  grid-column: span 5;
+}
+
+/* What needs action: one band cut on the slant of the truck's stripes, from pale to full orange. */
+.band {
+  --cut: 26px;
+  display: flex;
+  gap: 0;
+  height: clamp(60px, 11vh, 88px);
+}
+.band > * {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: calc(7px - var(--cut));
+  padding: 0 calc(var(--cut) + 4px) 0 calc(var(--cut) + 12px);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  isolation: isolate;
+}
+.band > :first-child {
+  margin-left: 0;
+  padding-left: 20px;
+}
+.band > *::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone);
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  transition: background 0.2s ease;
+}
+.band > :first-child::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  border-radius: 10px 0 0 10px;
+}
+.band > :last-child::before {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 10px 10px 0;
+}
+.band b {
+  font: 700 clamp(2.5rem, 8.4vh, 3.75rem)/1 var(--sign);
+}
+.band span {
+  text-wrap: balance;
+  text-underline-offset: 3px;
+}
+.band a:hover span {
+  text-decoration: underline;
+}
+.band a:focus-visible {
+  outline: none;
+}
+.band a:focus-visible span {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.band > :nth-child(1) {
+  --tone: var(--band-1);
+}
+.band > :nth-child(2) {
+  --tone: var(--band-2);
+}
+.band > :nth-child(3) {
+  --tone: var(--band-3);
+}
+.band > :nth-child(4) {
+  --tone: var(--ember);
+  color: #fff;
+}
+.band > .zero {
+  --tone: var(--faint);
+  color: var(--ink-soft);
+}
+
+/* A list or a chart, straight on the white page. */
+.part-of {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.part-of > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  height: auto;
+  min-height: 34px;
+  padding: 0 0 5px;
+  border-bottom: 1.5px solid var(--line);
+}
+.part-of h2 {
+  font-size: 1.375rem;
+  white-space: nowrap;
+}
+.part-of > header a,
+.waiting a {
+  position: relative;
+  color: var(--link-deep);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.part-of > header a::after,
+.waiting a::after {
+  content: '';
+  position: absolute;
+  inset: -11px -8px;
+}
+.part-of a:hover {
+  text-decoration: underline;
+}
+.part-of > header p {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.rows {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.rows > * {
+  display: grid;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 35px;
+  padding: 3px 0;
+  border-bottom: 1.5px solid var(--soft-line);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.rows > [inert] {
+  visibility: hidden;
+}
+.rows b {
+  font-weight: 800;
+}
+.rows .one {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rows .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rows small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.rows .when {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rows .late {
+  color: var(--error);
+  font-weight: 800;
+}
+.rows .today {
+  color: var(--amber);
+  font-weight: 800;
+}
+.due-soon .rows > * {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 104px 92px;
+}
+.low .rows > * {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.low .left-now {
+  text-align: right;
+  font-weight: 800;
+}
+.low .out .left-now {
+  color: var(--error);
+}
+.none-yet {
+  padding: 14px 0;
+  max-width: 48ch;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Most requested: the bar and its number. */
+.top .rows > * {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) 22px;
+  min-height: 27px;
+  padding: 0;
+  border: 0;
+}
+.top .rows {
+  padding-top: 5px;
+}
+.top i {
+  height: 12px;
+  width: var(--level);
+  border-radius: 0 4px 4px 0;
+  background: var(--mark);
+}
+.top .num {
+  text-align: right;
+  font-weight: 800;
+}
+
+.recent .rows > * {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  min-height: 29px;
+}
+.recent .one {
+  white-space: normal;
+  text-wrap: pretty;
+}
+.rows small {
+  white-space: nowrap;
+}
+.recent .rows > .waiting {
+  min-height: 31px;
+  font-weight: 700;
+}
+
+/* The chart is drawn at the size of its place, so its words stay the size of the other words. */
+.months {
+  position: relative;
+}
+.key {
+  display: flex;
+  gap: 16px;
+  padding-top: 5px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.key span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  background: var(--of);
+}
+.chart {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.chart text {
+  fill: var(--ink-soft);
+  font:
+    600 12.5px Urbanist,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.chart line {
+  stroke: var(--soft-line);
+  stroke-width: 1;
+}
+.chart .hit {
+  fill: transparent;
+}
+.chart g:is(:hover, :focus) .hit {
+  fill: var(--peach);
+}
+.chart g:focus {
+  outline: none;
+}
+.chart g:focus-visible .hit {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.chart-tip {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+.chart-tip b {
+  display: block;
+}
+
+/* Users: their own numbers in the same band, the button beside it, and how far each request is. */
+.home.own {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.own .mine {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.6vh, 28px);
+  min-height: 0;
+}
+.own .mine .part-of {
+  flex: 1;
+}
+.own > .part-of {
+  grid-column: span 7;
+}
+.ask-item {
+  flex: none;
+  height: clamp(56px, 10.5vh, 76px);
+  padding: 0 130px 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(
+      112deg,
+      transparent calc(100% - 112px),
+      var(--stripe-1) 0 calc(100% - 101px),
+      transparent 0 calc(100% - 92px),
+      var(--stripe-2) 0 calc(100% - 66px),
+      transparent 0
+    )
+    var(--ember);
+  color: #fff;
+  font: 700 clamp(1.625rem, 4.8vh, 2.125rem)/1 var(--sign);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.ask-item:hover {
+  background-color: var(--ember-over);
+}
+.own .rows > * {
+  min-height: 52px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.own .my-requests .rows > * {
+  grid-template-columns: minmax(0, 1fr) 76px 124px;
+}
+.own .rows :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.own .is {
+  font-weight: 800;
+}
+/* Sent, approved, issued: one stripe of the truck for each step that is done. */
+.stripes {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+}
+.stripes i {
+  flex: 1;
+  height: 16px;
+  background: var(--track-step);
+  transform: skewX(-22deg);
+}
+.stripes i.on:nth-child(1) {
+  background: var(--stripe-1);
+}
+.stripes i.on:nth-child(2) {
+  background: var(--stripe-2);
+}
+.stripes i.on:nth-child(3) {
+  background: var(--mark);
+}
+.own .ready {
+  color: var(--ok);
+}
+.own .off {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .home,
+  .home.own {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-bottom: 8px;
+  }
+  .band {
+    --cut: 20px;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 0;
+  }
+  .band > * {
+    height: 72px;
+    font-size: 0.9375rem;
+    gap: 9px;
+    padding-right: 8px;
+    padding-left: calc(var(--cut) + 8px);
+  }
+  .band > :nth-child(odd) {
+    margin-left: 0;
+    padding-left: 13px;
+    padding-right: 20px;
+  }
+  .band > :nth-child(odd)::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+    border-radius: 10px 0 0 10px;
+  }
+  .band > :nth-child(even)::before {
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 10px 10px 0;
+  }
+  .band b {
+    font-size: 2.5rem;
+  }
+  .rows > * {
+    min-height: 44px;
+  }
+  .due-soon .rows > * {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 0;
+    gap: 2px 12px;
+  }
+  .due-soon .rows .when {
+    grid-area: 1/2;
+  }
+  .due-soon .rows .num {
+    text-align: right;
+  }
+  .top .rows > * {
+    min-height: 34px;
+  }
+  .recent .rows > * {
+    min-height: 44px;
+  }
+  .rows .one {
+    white-space: normal;
+  }
+  .chart {
+    flex: none;
+    height: 210px;
+  }
+  .rows > :nth-child(n + 7) {
+    display: none;
+  }
+  .own .my-requests .rows > * {
+    grid-template-columns: minmax(0, 1fr) 62px 118px;
+  }
+  .own .rows :is(b, small) {
+    white-space: normal;
+  }
+}
+/* Small windows: a long name takes a second line, so it can still be read whole. */
+@media (max-width: 1180px) and (min-width: 861px) {
+  .ask-item {
+    padding-right: 20px;
+    background: var(--ember);
+  }
+}
+@media (max-width: 1180px) {
+  .own .rows :is(b, small) {
+    white-space: normal;
+  }
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .due-soon .rows > * {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 1px 12px;
+  }
+  .due-soon .rows .when {
+    grid-area: 1/2;
+  }
+  .due-soon .rows .num {
+    text-align: right;
+  }
+  .own .my-requests .rows > * {
+    grid-template-columns: minmax(0, 1fr) 54px 118px;
+  }
+}
+@media (max-width: 1180px) {
+  .rows .one {
+    white-space: normal;
+  }
+  .due-soon .rows > * {
+    column-gap: 10px;
+  }
+  .band > * {
+    font-size: 0.9375rem;
+    gap: 9px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .top > header p {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home {
+    animation: appear 0.35s ease-out both;
+  }
+}

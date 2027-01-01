@@ -1,0 +1,501 @@
+/* The Supplies page, and the Archive in Settings. */
+.stock {
+  grid-template-rows: minmax(0, 1fr);
+}
+.stock .bar input {
+  flex-basis: 300px;
+  max-width: 470px;
+  text-overflow: ellipsis;
+}
+.stock .bar .buttons {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.stock .bar .buttons button {
+  height: 46px;
+}
+.stock .bar .quiet {
+  margin: 0;
+  border-radius: 8px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  padding: 0 20px;
+}
+.stock button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.scroll:has(> .items) {
+  container-type: inline-size;
+}
+.stock .quiet:not([hidden]) {
+  display: block;
+}
+
+.items {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.items td {
+  padding-block: 7px;
+}
+@media (hover: hover) {
+  :is(.items tbody, #accounts) tr:not(.waits):hover {
+    background: var(--row-over);
+  }
+}
+/* Every column is centered, the headings too. */
+.items :is(th, td) {
+  padding-inline: 6px;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+.items thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--window);
+  box-shadow: 0 1.5px 0 var(--soft-line);
+}
+.items th {
+  position: static;
+  background: none;
+  box-shadow: none;
+  line-height: 1.2;
+  font-size: 0.8125rem;
+}
+.items .act {
+  justify-content: center;
+}
+.items .code {
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+/* As wide as the serial number, up to the most the column has room for. Then it breaks. */
+.items .serial span {
+  display: inline-block;
+  width: max-content;
+  max-width: 118px;
+  overflow-wrap: anywhere;
+}
+/* The station writes its categories in capitals. A little smaller, they sit level with the other words. */
+.items .kind {
+  max-width: 172px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+/* A column is never narrower than its longest word, so Extinguisher stays whole. */
+.items .title {
+  max-width: 240px;
+}
+.items .title b {
+  overflow-wrap: break-word;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.items .remarks {
+  max-width: 210px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.items .when {
+  white-space: nowrap;
+}
+.items .when small {
+  font-size: 0.8125rem;
+}
+/* Current stock: how many are left, and a level that drops as items are issued or damaged. */
+.items .left {
+  display: inline-block;
+  width: 60px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.items .left i {
+  display: block;
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+.items .left i::before {
+  content: '';
+  display: block;
+  width: var(--level);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--mark);
+}
+.items .left.none {
+  color: var(--error);
+}
+.items .left.none i {
+  background: var(--track-none);
+}
+
+/* When the list is narrow, such as on a phone, each item becomes a card. */
+@container (max-width:839px) {
+  .items thead {
+    display: none;
+  }
+  .items .serial span {
+    max-width: 100%;
+  }
+  .items,
+  .items tbody {
+    display: block;
+  }
+  .items tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    gap: 10px 14px;
+    padding: 16px 4px;
+    border-bottom: 1.5px solid var(--soft-line);
+  }
+  .items td {
+    padding: 0 !important;
+    border: 0;
+    text-align: left;
+    max-width: none;
+  }
+  .items td:not(.do)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  /* What was written stands out more than the name of the column. */
+  .items td:not(.do, .state) {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .items td small {
+    font-weight: 500;
+  }
+  /* The long ones get two of the three places. */
+  .items td:is(.kind, .remarks) {
+    grid-column: span 2;
+  }
+  .items .title {
+    order: -1;
+    grid-column: 1/-1;
+    font-size: 1.0625rem;
+  }
+  .items .title::before {
+    display: none !important;
+  }
+  .items .left {
+    text-align: left;
+  }
+  /* The icons sit in the card's corner, beside the item's name. */
+  .items tr {
+    position: relative;
+  }
+  .items .do:has(.icon) {
+    position: absolute;
+    top: 6px;
+    right: 0;
+  }
+  .items tr:has(.icon) .title {
+    padding-right: 96px !important;
+  }
+  .items .do:not(:has(.icon)) {
+    grid-column: 1/-1;
+  }
+  .items .act {
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .items .act:has(.icon) {
+    gap: 0;
+  }
+  .items .act:not(:has(.icon)) {
+    margin-left: -12px;
+  }
+}
+@media (max-width: 860px) {
+  .stock .bar input {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .stock .bar .buttons {
+    width: 100%;
+    margin: 0;
+  }
+  .stock .bar .buttons button {
+    flex: 1;
+    padding: 0 8px;
+  }
+}
+
+/* A User without requests: the words and the button in the center of the page. */
+.panel.first {
+  justify-content: center;
+}
+.panel.first .scroll {
+  flex: none;
+  padding-bottom: 0;
+}
+.panel.first .empty {
+  padding: 0 0 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.panel.first .bar {
+  order: 1;
+  justify-content: center;
+}
+.panel.first .bar .buttons {
+  width: auto;
+  margin: 0;
+}
+.panel.first .bar .buttons button {
+  height: 54px;
+  padding: 0 34px;
+  font-size: 1.1875rem;
+}
+.panel.first .message {
+  order: 2;
+  text-align: center;
+}
+.panel.loading .bar {
+  visibility: hidden;
+}
+
+/* The slip after storing or issuing an item, or storing a damaged or returned one. It takes the place of the form, with the truck's stripes in its corner. */
+#item-box[open],
+#issue-box[open],
+#damage-box[open],
+#return-box[open],
+#request-box[open] {
+  display: grid;
+}
+.sheet.done > .change {
+  display: none;
+} /* So the box is only as tall as the slip. */
+.slipped {
+  gap: 0;
+  justify-items: stretch;
+  text-align: left;
+}
+.slipped h2 + p {
+  margin-top: 5px;
+}
+.slipped h2 + .bad {
+  font-weight: 700;
+  color: var(--error);
+}
+.slip {
+  align-self: start;
+  overflow: hidden;
+  margin: clamp(12px, 2.4vh, 20px) 0;
+  border-radius: 10px;
+  background: var(--peach);
+}
+.slip .slip-id {
+  color: var(--ink);
+  padding: 12px 18px 10px;
+  font: 700 2rem/1 var(--sign);
+  background: linear-gradient(
+    112deg,
+    transparent calc(100% - 134px),
+    var(--stripe-1) 0 calc(100% - 122px),
+    transparent 0 calc(100% - 112px),
+    var(--stripe-2) 0 calc(100% - 84px),
+    transparent 0 calc(100% - 74px),
+    var(--ember) 0
+  );
+}
+.slip dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 12px 18px 14px;
+  border-top: 2px dashed var(--dash-line);
+}
+.slip dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.slip dd {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.slip dd :is(b, small) {
+  font: inherit;
+}
+.slip :is(.mid, .long) {
+  grid-column: 1/-1;
+}
+.slipped .go {
+  justify-self: end;
+  min-width: 130px;
+  height: 48px;
+}
+.slipped .choices .quiet {
+  margin: 0;
+}
+
+/* The lists under Unit and Category. */
+.choose {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  overflow: hidden;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 18px 34px -16px var(--shadow-list);
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+.choose:popover-open {
+  opacity: 1;
+}
+@starting-style {
+  .choose:popover-open {
+    opacity: 0;
+  }
+}
+.choose ul {
+  margin: 0;
+  padding: 0;
+  max-height: 196px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll) transparent;
+}
+.choose li {
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.choose li:hover,
+.choose [aria-selected='true'] {
+  background: var(--tint);
+}
+/* Category shows four at a time. The line under them says how many are still below. */
+.pick {
+  caret-color: transparent;
+  user-select: none;
+}
+.choose.four {
+  --row: 42px;
+}
+.choose.four ul {
+  max-height: calc(var(--rows, 4) * var(--row));
+  scroll-snap-type: y mandatory;
+}
+.choose.four li {
+  display: flex;
+  scroll-snap-align: start;
+  align-items: center;
+  height: var(--row);
+  padding-block: 0;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+}
+.choose .now {
+  color: var(--amber);
+  font-weight: 800;
+}
+.choose .rest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: 6px -6px -6px;
+  padding: 0 16px;
+  border-top: 1.5px solid var(--soft-line);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.choose .rest::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid var(--mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: opacity 0.3s ease;
+}
+.choose .rest.end::before {
+  opacity: 0;
+}
+@media (max-width: 480px) {
+  .choose.four li {
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choose .rest::before {
+    transition: none;
+  }
+  .choose {
+    transition: none !important;
+  }
+}
+
+/* The Archive: one part for each menu, chosen with smaller tabs than the ones above them. */
+#panel-archive {
+  padding-top: 10px;
+}
+.parts {
+  gap: 4px;
+  box-shadow: none;
+  flex: none;
+}
+.parts button {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+.parts [aria-selected='true'] {
+  color: var(--amber);
+}
+.parts .tab-pill {
+  height: 100%;
+  border-radius: 8px;
+  background: var(--tint-deep);
+}
+.part {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  animation: appear 0.5s ease-out both;
+}
+
+/* How many records the chosen dates have, in the box of Export all. */
+.export-count {
+  min-height: 1.5em;
+  margin-top: 4px;
+  font-weight: 700;
+}

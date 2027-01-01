@@ -1,0 +1,1100 @@
+/* Settings and Help: tabs, lists and boxes that open. */
+.tools {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+.tools :is(button, input, select),
+.sheet :is(button, input, select) {
+  font-family: inherit;
+}
+.soft {
+  color: var(--ink-soft);
+}
+.push {
+  margin-left: auto;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Light or dark mode, beside the title of Settings because it changes every page.
+   Like the switch in Backup Data, with a plate on the one that counts. It doesn't slide, because the whole page moves. */
+.mode {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  height: 40px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+.mode::before {
+  content: '';
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: 5px;
+  background: var(--ember);
+}
+.mode:has([value='dark']:checked)::before {
+  transform: translateX(100%);
+}
+.mode label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px 0 11px;
+  border-radius: 5px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* A finger gets 44px. */
+.mode label::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.mode label:hover {
+  color: var(--ink);
+}
+.mode label:has(:checked) {
+  color: #fff;
+}
+.mode label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+.mode i {
+  font-style: normal;
+}
+.mode svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+@media (min-width: 861px) and (max-width: 980px) {
+  .mode i {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .mode {
+    height: 44px;
+    margin-top: 10px;
+  }
+}
+
+/* The other colors come in from the left, on the slant of the fire truck's stripes. */
+.recolor * {
+  transition: none !important;
+}
+.recolor .frame {
+  view-transition-name: none;
+}
+.recolor::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.recolor::view-transition-new(root) {
+  animation: sweep 0.6s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+@keyframes sweep {
+  from {
+    clip-path: polygon(-41vh 0, 0 0, -41vh 100%, -41vh 100%);
+  }
+  to {
+    clip-path: polygon(-41vh 0, calc(100vw + 41vh) 0, 100vw 100%, -41vh 100%);
+  }
+}
+
+/* The tabs share one line, so all of them are in sight on a laptop. An orange bar slides under the open one. */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: clamp(4px, 0.7vw, 14px);
+  box-shadow: inset 0 -1.5px 0 var(--soft-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 48px;
+  padding: 0 clamp(8px, 1vw, 16px);
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--slow),
+    background 0.3s ease;
+}
+.tabs [aria-selected='false']:hover {
+  color: var(--ink);
+  background: var(--peach);
+}
+.tabs [aria-selected='true'] {
+  color: var(--ink);
+}
+.tabs :focus-visible {
+  outline-offset: -4px;
+}
+.tab-pill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--mark);
+  transition:
+    transform var(--slow),
+    width var(--slow);
+}
+
+.panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2.2vh, 20px) 0 0;
+  animation: appear 0.5s ease-out both;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 46px;
+}
+.bar label {
+  font-weight: 700;
+}
+.bar :is(input, select),
+.sheet :is(input:not([type='radio']), select) {
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bar input {
+  flex: 1 1 240px;
+  max-width: 400px;
+}
+/* A search field has its own sign, and an x in the page's colors to empty it. */
+.bar input[type='search'] {
+  appearance: none;
+  padding-left: 42px;
+  background: var(--field) var(--lens) no-repeat 13px center;
+}
+.bar input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0 -6px 0 6px;
+  cursor: pointer;
+  background: var(--cross);
+}
+.bar #places {
+  margin-left: auto;
+}
+:is(.tools, .sheet) :is(select, .pick):not(#_) {
+  appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background: var(--field) var(--arrow) no-repeat right 16px center;
+}
+:is(.tools, .sheet) :is(input, select):hover {
+  border-color: var(--ink-soft);
+}
+:is(.tools, .sheet) :is(input, select):focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 0;
+  border-color: var(--ink);
+}
+::placeholder {
+  color: var(--ink-hint);
+  opacity: 1;
+}
+:is(.tools, .sheet) button.go {
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.go:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+/* One line kept free, so the list never moves when a message shows. */
+.message {
+  height: 26px;
+  padding-top: 3px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ok);
+}
+.message.bad {
+  color: var(--error);
+}
+/* How many records there are, or how many match the search. A message takes its place for a while. */
+.tally {
+  height: 26px;
+  margin-top: -26px;
+  padding-top: 3px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.message:not(:empty) + .tally {
+  visibility: hidden;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -6px;
+  padding: 0 6px 24px;
+  overscroll-behavior: contain;
+}
+.scroll:focus-visible {
+  outline-offset: -3px;
+}
+#panel-activity .scroll {
+  margin-top: 8px;
+}
+.empty {
+  padding: clamp(24px, 8vh, 70px) 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 14px 8px 0;
+  background: var(--window);
+  box-shadow: 0 1.5px 0 var(--soft-line);
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+td {
+  padding: 9px 14px 9px 0;
+  border-bottom: 1.5px solid var(--soft-line);
+  vertical-align: middle;
+  line-height: 1.3;
+}
+td b {
+  display: block;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+td small {
+  display: block;
+  max-width: 30ch;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+}
+#accounts td:nth-child(4) {
+  white-space: nowrap;
+}
+/* The username follows the name, so each person takes two lines. */
+#accounts td:first-child b {
+  display: inline;
+}
+#accounts td:first-child small:not(:last-child) {
+  display: inline;
+  margin-left: 8px;
+}
+td:last-child,
+th:last-child {
+  padding-right: 0;
+}
+.access {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.access:is(.admin, .superadmin) {
+  font-weight: 800;
+}
+.act {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.act button {
+  white-space: nowrap;
+}
+.quiet {
+  height: 44px;
+  padding: 0 15px;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.quiet:hover {
+  background: var(--button-over);
+  border-color: var(--ink-soft);
+}
+/* Beside a row: quiet words, and small icons for Edit and Delete, the same in every list. */
+.act {
+  align-items: center;
+}
+.act button {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--link-deep);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.act button:hover {
+  background: var(--tint);
+}
+.act .del {
+  color: var(--error);
+}
+.act .del:hover {
+  background: var(--error-back);
+}
+/* The icons are about as tall as the text beside them. With a finger the place to tap is larger, not the icon. */
+.act .icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--ink-soft);
+}
+.act .icon:hover {
+  color: var(--ink);
+}
+.act .icon.del,
+.act .icon.del:hover {
+  color: var(--error);
+}
+.act .icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+@media (pointer: coarse), (max-width: 860px) {
+  .act button {
+    height: 44px;
+  }
+  .act .icon {
+    width: 44px;
+    height: 44px;
+  }
+  .act .icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+.quiet {
+  display: block;
+  margin: 16px auto 4px;
+}
+
+#activity h3 {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 9px 0 7px;
+  background: var(--window);
+  box-shadow: 0 1.5px 0 var(--soft-line);
+  font-size: 1rem;
+  font-weight: 800;
+}
+#activity li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--soft-line);
+  line-height: 1.35;
+}
+#activity time {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+#activity b {
+  font-weight: 800;
+}
+#activity p {
+  overflow-wrap: anywhere;
+}
+#activity small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+#activity .alert b {
+  color: var(--error);
+}
+
+.words {
+  padding-top: clamp(4px, 1.6vh, 16px);
+}
+.words p {
+  max-width: 64ch;
+  margin-top: 10px;
+}
+.backups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px clamp(28px, 5vw, 72px);
+  align-content: start;
+}
+.backups > p {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+.last-automatic {
+  min-height: 1.5em;
+  font-weight: 700;
+  color: var(--ok);
+}
+.last-automatic.off {
+  color: var(--ink-soft);
+}
+.last-automatic.bad {
+  color: var(--error);
+}
+/* Both headings stand level, with or without the switch. */
+.backups > section > h2 {
+  min-height: 36px;
+  align-content: center;
+}
+/* Two words with a plate that slides over the one that counts, so it never depends on color alone. */
+.switch-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 104px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+/* A finger gets 44px. */
+.switch::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: 5px;
+  background: var(--ember);
+  transition: transform 0.25s ease-out;
+}
+.switch[aria-checked='false']::before {
+  background: var(--plate-off);
+  transform: translateX(100%);
+}
+.switch span {
+  position: relative;
+  text-align: center;
+}
+.switch[aria-checked='true'] span:first-child,
+.switch[aria-checked='false'] span:last-child {
+  color: #fff;
+}
+.switch:disabled {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch::before {
+    transition: none;
+  }
+}
+.save {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 22px;
+}
+.save p {
+  margin: 0;
+}
+
+/* About. It fits its box without scrolling on a computer. */
+.words h3,
+.guide h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.words.about {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: clamp(8px, 3vh, 30px) clamp(14px, 2vw, 28px);
+  padding-top: clamp(0px, 1.6vh, 16px);
+  padding-bottom: clamp(8px, 2vh, 16px);
+  line-height: clamp(1.3em, 2.4vh + 0.4em, 1.5em);
+}
+.about img {
+  display: block;
+  width: auto;
+  height: clamp(68px, 17vh, 150px);
+}
+.about p {
+  max-width: 76ch;
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+.facts {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2.8vh, 28px) clamp(20px, 3vw, 44px);
+}
+.facts p {
+  margin-top: 2px;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--ink);
+}
+
+/* Help */
+.guide {
+  padding-top: clamp(6px, 1.6vh, 14px);
+}
+.guide p {
+  max-width: 70ch;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.guide > p {
+  margin-top: 6px;
+}
+.guide .next {
+  margin-top: clamp(22px, 5vh, 38px);
+}
+.guide ol,
+.topics,
+.guide ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3.4vw, 56px);
+}
+.guide ol {
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(10px, 2vh, 18px) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.guide ol li {
+  position: relative;
+  padding: 0 0 clamp(10px, 2.4vh, 20px) 46px;
+  counter-increment: step;
+}
+.guide ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  color: var(--mark);
+  font: 700 2rem/1 var(--sign);
+  text-align: center;
+}
+.guide ol li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 35px;
+  bottom: 5px;
+  width: 2px;
+  background: var(--soft-line);
+}
+.guide ol h3 {
+  padding-top: 3px;
+}
+.topics {
+  row-gap: clamp(14px, 3vh, 26px);
+  margin-top: clamp(12px, 2.6vh, 22px);
+}
+.guide ul {
+  margin-top: 4px;
+}
+.guide ul li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  padding: clamp(7px, 1.4vh, 11px) 0;
+  border-bottom: 1.5px solid var(--soft-line);
+}
+.guide ul + p {
+  margin-top: 12px;
+}
+.guide ul svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ink-soft);
+  stroke-width: 1.9;
+}
+.guide a {
+  color: var(--ink);
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.guide a:hover {
+  color: var(--link);
+}
+.soon {
+  margin-left: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+@media (max-width: 760px) {
+  .guide ul,
+  .topics,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .words.about {
+    align-items: start;
+  }
+}
+@media (max-width: 560px) {
+  .words.about > div:not(.facts) {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 861px) and (max-width: 1180px) and (max-height: 720px) {
+  .words.about {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    gap: 8px 14px;
+    padding: 0 6px;
+  }
+  .about img {
+    height: 60px;
+  }
+  .facts {
+    gap: 8px 20px;
+  }
+}
+
+/* People waiting for approval: a number on Settings and Accounts, and their rows on top. */
+.count {
+  display: none;
+  min-width: 24px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: var(--ember);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+}
+.count[data-n] {
+  display: inline-block;
+}
+.count::before {
+  content: attr(data-n);
+}
+.tabs .count {
+  margin-left: 8px;
+}
+[aria-current] .count {
+  background: #fff;
+  color: var(--ember-over);
+}
+.waits td {
+  background: var(--row-waits);
+}
+.waits td:first-child {
+  padding-left: 12px;
+}
+#accounts .waits td:last-child {
+  padding-right: 12px;
+}
+.access.waiting {
+  font-weight: 800;
+  color: var(--link);
+}
+.act .yes {
+  background: var(--ember);
+  color: #fff;
+}
+.act .yes:hover {
+  background: var(--ember-over);
+}
+/* The button that deletes is red, like the trash can that opened its box. */
+#remove.removes .go,
+.sheet[id$='delete-box'] .go {
+  background: var(--danger);
+}
+:is(#remove.removes, .sheet[id$='delete-box']) .go:hover {
+  background: var(--danger-over);
+}
+/* When the tabs don't all fit, the side that has more fades out. */
+@property --left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  .tabs {
+    mask: linear-gradient(90deg, transparent, #000 var(--left), #000 calc(100% - var(--right)), transparent);
+    animation: more-tabs linear both;
+    animation-timeline: scroll(self inline);
+  }
+  @keyframes more-tabs {
+    0% {
+      --left: 0px;
+      --right: 48px;
+    }
+    15%,
+    85% {
+      --left: 48px;
+      --right: 48px;
+    }
+    100% {
+      --left: 48px;
+      --right: 0px;
+    }
+  }
+}
+
+/* Boxes that open over the page. They fade like the logout question. */
+.sheet {
+  width: min(660px, 100vw - 32px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(18px, 3.4vh, 28px) clamp(18px, 3vw, 30px);
+  border: 0;
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 34px 70px -24px var(--shadow-box);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+.sheet.small {
+  width: min(440px, 100vw - 32px);
+}
+.sheet[open] {
+  opacity: 1;
+  transform: none;
+}
+.sheet::backdrop {
+  background: var(--shade);
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+.sheet[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .sheet[open] {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+.sheet h2 {
+  font-size: 2rem;
+  line-height: 1;
+}
+.sheet h2 + p {
+  margin-top: 5px;
+}
+.small p + p {
+  margin-top: 8px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 16px;
+  margin-top: clamp(8px, 1.8vh, 16px);
+}
+.fields > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.fields > .half {
+  grid-column: auto;
+}
+.fields label {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.sheet :is(input:not([type='radio']), select) {
+  display: block;
+  width: 100%;
+}
+.sheet [aria-invalid='true'] {
+  border: 2px solid var(--error) !important;
+  background-color: var(--error-field) !important;
+}
+/* A wrong field is red all around, also while someone types in it. */
+.sheet [aria-invalid='true']:focus-visible {
+  outline-color: var(--error) !important;
+}
+.err {
+  min-height: 1.3em;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.err {
+  font-weight: 700;
+  color: var(--error);
+}
+/* An empty place for a message shows no text cursor, which would look like a red line. */
+.err:empty {
+  caret-color: transparent;
+  user-select: none;
+}
+/* A place kept for messages, so the box keeps its size. */
+.foot {
+  display: grid;
+  align-items: center;
+  min-height: 42px;
+  margin: 4px 0;
+}
+.note {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  animation: appear 0.4s ease-out;
+}
+.note.bad {
+  color: var(--error);
+  background: var(--error-back);
+}
+.sheet .choices {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 0;
+}
+.sheet .choices button {
+  height: 48px;
+  min-width: 130px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sheet .no {
+  border: 1.5px solid var(--edge);
+  background: var(--button);
+  color: var(--ink);
+  transition: background 0.3s ease;
+}
+.sheet .no:hover {
+  background: var(--button-over);
+}
+
+@media (max-width: 1240px) and (min-width: 861px) {
+  #panel-accounts :is(th, td):nth-child(4) {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .tools {
+    overflow: visible;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scroll {
+    overflow: visible;
+  }
+  .push {
+    margin-left: 0;
+  }
+  .bar input {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .bar #places {
+    flex: 1;
+    margin: 0;
+  }
+  #panel-accounts thead {
+    display: none;
+  }
+  #panel-accounts :is(table, tbody) {
+    display: block;
+  }
+  #accounts tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 14px 0;
+    border-bottom: 1.5px solid var(--soft-line);
+  }
+  #accounts td {
+    padding: 0;
+    border: 0;
+  }
+  #accounts td:nth-child(1) {
+    grid-area: 1/1;
+  }
+  #accounts td:nth-child(3) {
+    grid-area: 1/2;
+  }
+  #accounts td:is(:nth-child(2), :nth-child(4), :nth-child(5)) {
+    grid-column: 1/-1;
+  }
+  #accounts tr:not(.waits) td:nth-child(4):not(:empty)::before {
+    content: 'Last sign-in: ';
+    color: var(--ink-soft);
+  }
+  .act {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+  .act:empty {
+    display: none;
+  }
+  .act {
+    flex-wrap: wrap;
+  }
+  #accounts .waits {
+    margin: 0 -10px;
+    padding: 14px 10px;
+    background: var(--row-waits);
+  }
+  .waits td:first-child {
+    padding-left: 0;
+  }
+  .waits td:last-child {
+    padding-right: 0;
+  }
+  #activity h3 {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .fields > .half {
+    grid-column: 1/-1;
+  }
+  #activity li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet .choices button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet::backdrop {
+    transition: none !important;
+  }
+}

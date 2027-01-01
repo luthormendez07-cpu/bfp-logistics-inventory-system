@@ -1,0 +1,10 @@
+{{ if .Data.approved }}
+<h2>Your account is approved</h2>
+<p>Hello {{ .Data.approved.first_name }},</p>
+<p>The Super admin approved your BFP Logistics Inventory System account. You can sign in now with this username and the password you chose when you registered:</p>
+<p style="font-size:28px;font-weight:bold">{{ .Data.approved.username }}</p>
+<p>If you forgot your password, press Forgot password on the login page.</p>
+{{ else }}
+<h2>BFP Logistics Inventory System</h2>
+<p>There is nothing you need to do. You can ignore this email.</p>
+{{ end }}

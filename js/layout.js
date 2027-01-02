@@ -131,7 +131,7 @@ const TABS = {
             <li><svg viewBox="0 0 28 28" role="img" aria-label="Facebook"><circle cx="14" cy="14" r="14"/><path d="M15.300 23v-8h2.700l.4-3.100h-3.100V9.900c0-.9.3-1.500 1.600-1.500h1.600V5.600c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.300H9.400V15h2.700v8z" fill="#fff"/></svg>BFP RIVA Tanay Rizal</li>
             <li><svg viewBox="0 0 28 28" role="img" aria-label="Phone"><circle cx="14" cy="14" r="14"/><path d="M10.200 6.500l2.400 4-1.700 1.900c.9 2 2.500 3.600 4.600 4.600l1.900-1.700 4 2.400c0 2.300-1.700 4-3.900 3.900C11.500 21 7 16.500 6.400 10.500c-.1-2.300 1.500-4 3.800-4z" fill="#fff"/></svg>0917 555 0199</li>
           </ul></div>
-          <div><h3>Developer</h3><p>Charles Darwin Baldelomar</p></div>
+          <div><h3>Developer</h3><p>Charles Darwin D Baldelomar</p></div>
         </div>
       </div>`
     },
